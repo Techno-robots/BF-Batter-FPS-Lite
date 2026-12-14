@@ -1,0 +1,38 @@
+# Entries for particle types that attach to buildings in a city
+# Victoria 3 Ultimate Optimizer v4.2: add sensible visibility caps to previously uncapped (-1) smoke emitters.
+
+factory_smoke = {
+    particle = "infrastructure/factory_smoke"
+    max_visible = 60
+    max_distance = 75
+}
+
+factory_smoke_medium = {
+    particle = "infrastructure/factory_smoke_medium"
+    max_visible = 50
+    max_distance = 80
+}
+
+factory_smoke_big = {
+    particle = "infrastructure/factory_smoke_big"
+    max_visible = 40
+    max_distance = 80
+}
+
+factory_smoke_coal = {
+    particle = "infrastructure/factory_smoke_coal"
+    max_visible = 45
+    max_distance = 75
+}
+
+factory_smoke_chemical = {
+    particle = "infrastructure/factory_smoke_chemical"
+    max_visible = 40
+    max_distance = 75
+}
+
+smoke_chimney = {
+    particle = "infrastructure/smoke_chimney"
+    max_visible = 60
+    max_distance = 70
+}

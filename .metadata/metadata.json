@@ -1,0 +1,12 @@
+{
+  "name" : "[BF: Better FPS] Lite",
+  "id" : "",
+  "version" : "1.0.0",
+  "supported_game_version" : "1.15.*",
+  "short_description" : "Performance mod for Victoria 3: shader bugfixes, particle & GUI cleanup, vanilla error-spam fixes, script optimizations, and late-game CPU tuning.",
+  "tags" : [ "Performance", "Fixes", "Utilities" ],
+  "relationships" : [],
+  "game_custom_data" : {
+    "multiplayer_synchronized" : true
+  }
+}

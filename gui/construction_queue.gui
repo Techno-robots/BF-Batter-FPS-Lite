@@ -1,0 +1,950 @@
+# COPY-PASTED FOR NOW
+@panel_width_minus_10 = 530			# used to be 450
+@panel_width = 540  				# used to be 460
+@panel_width_half = 270				# used to be 230
+@panel_width_plus_10 = 550  		# used to be 470
+@panel_width_plus_14 = 554			# used to be 474
+@panel_width_plus_14_half = 277		# used to be 237
+@panel_width_plus_20 = 560			# used to be 480
+@panel_width_plus_30 = 570			# used to be 490
+@panel_width_plus_70 = 610			# used to be 530
+
+@queue_item_width = 540
+@queue_item_height = 40
+@all_filter_selected_alpha = 0.35
+
+types construction_queue {
+	type construction_queue = flowcontainer {
+		using = default_list_position
+		direction = vertical
+		minimumsize = { @panel_width -1 }
+		margin_bottom = 10
+
+		flowcontainer = {
+			parentanchor = hcenter
+			direction = vertical
+			max_update_rate = 4
+
+			background = {
+				using = dark_area
+			}
+
+			background = {
+				using = fade_right_entry_header_colored
+				color = "[GetDefine('NGUI','BUILDING_OWNERSHIP_COLOR_PLAYER_POPS')]"
+				margin_left = 2
+				margin_right = 2
+				margin_bottom = -1
+			}
+
+			background = {
+				using = fade_right_entry_header_colored
+				color = "[GetDefine('NGUI','BUILDING_OWNERSHIP_COLOR_PLAYER_POPS')]"
+				margin_left = 2
+				margin_right = 2
+				margin_bottom = -1
+				mirror = horizontal
+			}
+
+			divider_clean = {}
+
+			widget = {
+				size = { @panel_width_plus_14 50 }
+
+				textbox = {
+					parentanchor = vcenter
+					margin = { 10 10 }
+					align = nobaseline
+					autoresize = yes
+					max_width = 265
+					using = elide_fontsize_min
+					using = investment_pool_tooltip_with_graph
+					text = "CURRENT_INVESTMENT_POOL"
+				}
+
+				textbox = {
+					parentanchor = vcenter|right
+					margin = { 10 10 }
+					align = nobaseline
+					autoresize = yes
+					max_width = 265
+					using = elide_fontsize_min
+					tooltip = "[GetPlayer.GetPreviousAutonomousInvestmentsDesc]"
+					text = "PREVIOUS_INVESTMENTS"
+				}
+			}
+
+			divider_decorative = {}
+
+			textbox = {
+				visible = "[GetPlayer.ShowInvestmentPoolPredictedNextBuilding]"
+				parentanchor = hcenter
+				minimumsize = { @panel_width_plus_14 -1 }
+				maximumsize = { @panel_width_plus_14 -1 }
+				margin = { 10 10 }
+				autoresize = yes
+				multiline = yes
+				align = hcenter|nobaseline
+				text = "NEXT_PRIVATE_CONSTRUCTION"
+
+				background = {
+					using = dark_area
+					margin_top = 2
+				}
+			}
+
+			divider_clean = {}
+		}
+
+		default_header_2texts = {
+			blockoverride "text1" {
+				block "text" {
+					text = "CONSTRUCTION_QUEUE"
+				}
+			}
+			blockoverride "text2" {
+				block "text" {
+					visible = "[And(Country.HasConstructionQueued, Not(Country.IsConstructionPaused))]"
+					text = "QUEUE_CONSTRUCTION_POINTS_SUMMARY"
+					tooltip = "QUEUE_CONSTRUCTION_POINTS_SUMMARY_TOOLTIP"
+				}
+			}
+		}
+
+		## FILTERS
+
+		flowcontainer = {
+			direction = vertical
+
+			section_header_button = {
+				blockoverride "left_text" {
+					text = "FILTERS"
+					fontsize_min = 12
+					elide = right
+				}
+
+				blockoverride "right_text" {
+					section_header_right_text = {
+						text = "CONSTRUCTION_QUEUE_FILTER_SUMMARY"
+					}
+				}
+
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle( 'construction_queue_filters' )]"
+				}
+
+				blockoverride "onclick_showmore" {
+					visible = "[Not(GetVariableSystem.Exists( 'construction_queue_filters' ))]"
+				}
+
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists( 'construction_queue_filters' )]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetVariableSystem.Exists( 'construction_queue_filters' )]"
+				direction = vertical
+				parentanchor = hcenter
+				spacing = 4
+				margin = { 0 6 }
+
+				### LOCATION FILTER
+				building_browser_filter_line = {
+					blockoverride "filter_line_label"
+					{
+						text = "LOCATION"
+					}
+
+					blockoverride "filter_line_active_visible"
+					{
+						visible = "[ConstructionPanel.IsFiltered('is_domestic')]"
+					}
+
+					blockoverride "line_size"
+					{
+						size = { @panel_width 38 }
+					}
+
+					blockoverride "filter_line_buttons"
+					{
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "LOCATION_FILTER_ALL"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('is_domestic', 'off')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[Not(ConstructionPanel.IsFiltered('is_domestic'))]"
+								alpha = @all_filter_selected_alpha
+							}
+						}
+
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "LOCATION_FILTER_DOMESTIC"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('is_domestic', 'yes')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_domestic.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[ConstructionPanel.IsFilterYes('is_domestic')]"
+							}
+						}
+
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "LOCATION_FILTER_ABROAD"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('is_domestic', 'no')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/buttons/button_icons/foreign_invest.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[ConstructionPanel.IsFilterNo('is_domestic')]"
+							}
+						}
+					}
+				}
+
+				### BUILDING GROUP FILTER
+				building_browser_filter_line = {
+					blockoverride "filter_line_label"
+					{
+						text = "BUILDING_GROUP"
+					}
+
+					blockoverride "filter_line_active_visible"
+					{
+						visible = "[Not(And(And(Not(ConstructionPanel.IsFiltered('is_urban')), Not(ConstructionPanel.IsFiltered('is_rural'))), Not(ConstructionPanel.IsFiltered('is_development'))))]"
+					}
+
+					blockoverride "line_size"
+					{
+						size = { @panel_width 38 }
+					}
+
+					blockoverride "filter_line_buttons"
+					{
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "ALL"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('is_urban', 'off')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_rural', 'off')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_development', 'off')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[And(And(Not(ConstructionPanel.IsFiltered('is_urban')), Not(ConstructionPanel.IsFiltered('is_rural'))), Not(ConstructionPanel.IsFiltered('is_development')))]"
+								alpha = @all_filter_selected_alpha
+							}
+						}
+
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "IS_DEVELOPMENT"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('is_development', 'yes')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_urban', 'off')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_rural', 'off')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_development.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[ConstructionPanel.IsFilterYes('is_development')]"
+							}
+						}
+
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "IS_RURAL"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('is_rural', 'yes')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_urban', 'off')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_development', 'off')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_rural.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[ConstructionPanel.IsFilterYes('is_rural')]"
+							}
+						}
+
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "IS_URBAN"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('is_urban', 'yes')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_rural', 'off')]"
+								onclick = "[ConstructionPanel.SetFilterMode('is_development', 'off')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_urban.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[ConstructionPanel.IsFilterYes('is_urban')]"
+							}
+						}
+					}
+				}
+
+				### INCORPORATION FILTER
+				building_browser_filter_line = {
+					blockoverride "filter_line_label"
+					{
+						text = "INCORPORATION"
+					}
+
+					blockoverride "filter_line_active_visible"
+					{
+						visible = "[ConstructionPanel.IsFiltered('incorporated_state')]"
+					}
+
+					blockoverride "line_size"
+					{
+						size = { @panel_width 38 }
+					}
+
+					blockoverride "filter_line_buttons"
+					{
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "ALL"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('incorporated_state', 'off')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[Not(ConstructionPanel.IsFiltered('incorporated_state'))]"
+								alpha = @all_filter_selected_alpha
+							}
+						}
+
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "SITUATED_IN_INCORPORATED_STATE"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('incorporated_state', 'yes')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/state_status_icons/incorporated_state.dds"
+							}
+
+							blockoverride "line_button_icon_size"
+							{
+								size = { 25 25 }
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[ConstructionPanel.IsFilterYes('incorporated_state')]"
+							}
+						}
+
+						building_browser_filter_line_button = {
+							blockoverride "line_button_tooltip"
+							{
+								tooltip = "NOT_SITUATED_IN_INCORPORATED_STATE"
+							}
+
+							blockoverride "line_button_onclick"
+							{
+								onclick = "[ConstructionPanel.SetFilterMode('incorporated_state', 'no')]"
+							}
+
+							blockoverride "line_button_icon_texture"
+							{
+								texture = "gfx/interface/icons/state_status_icons/unincorporated_state.dds"
+							}
+
+							blockoverride "line_button_icon_size"
+							{
+								size = { 25 25 }
+							}
+
+							blockoverride "line_button_selected"
+							{
+								visible = "[ConstructionPanel.IsFilterNo('incorporated_state')]"
+							}
+						}
+					}
+				}
+
+				### FUNDING FILTER
+				building_browser_filter_line = {
+					blockoverride "filter_line_label"
+					{
+						text = "CONSTRUCTION_QUEUE_FILTER_FUNDING"
+					}
+
+					blockoverride "line_size"
+					{
+						size = { @panel_width 38 }
+					}
+
+					blockoverride "filter_line_buttons"
+					{
+						filter_button = {
+							visible = "[Not(ConstructionPanel.IsShowingGovernmentConstructions)]"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							tooltip = "CONSTRUCTION_QUEUE_FILTER_FUNDING_NATIONAL_TT"
+
+							blockoverride "size" {
+								size = { 0 34 }
+							}
+
+							blockoverride "onclick" {
+								onclick = "[ConstructionPanel.ShowGovernmentConstructions]"
+							}
+
+							blockoverride "text" {
+								text = "CONSTRUCTION_QUEUE_FILTER_FUNDING_NATIONAL"
+							}
+						}
+
+						filter_background_selected = {
+							visible = "[ConstructionPanel.IsShowingGovernmentConstructions]"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							tooltip = "CONSTRUCTION_QUEUE_FILTER_FUNDING_NATIONAL_TT"
+
+							blockoverride "size" {
+								size = { 0 34 }
+							}
+
+							blockoverride "text" {
+								text = "CONSTRUCTION_QUEUE_FILTER_FUNDING_NATIONAL"
+							}
+						}
+
+						filter_button = {
+							visible = "[Not(ConstructionPanel.IsShowingPrivateConstructions)]"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							tooltip = "CONSTRUCTION_QUEUE_FILTER_FUNDING_PRIVATE_TT"
+
+							blockoverride "size" {
+								size = { 0 34 }
+							}
+
+							blockoverride "onclick" {
+								onclick = "[ConstructionPanel.ShowPrivateConstructions]"
+							}
+
+							blockoverride "text" {
+								text = "CONSTRUCTION_QUEUE_FILTER_FUNDING_PRIVATE"
+							}
+						}
+
+						filter_background_selected = {
+							visible = "[ConstructionPanel.IsShowingPrivateConstructions]"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							tooltip = "CONSTRUCTION_QUEUE_FILTER_FUNDING_PRIVATE_TT"
+
+							blockoverride "size" {
+								size = { 0 34 }
+							}
+
+							blockoverride "text" {
+								text = "CONSTRUCTION_QUEUE_FILTER_FUNDING_PRIVATE"
+							}
+						}
+					}
+				}
+
+				### CLEAR QUEUE
+				building_browser_filter_line = {
+					visible = "[Country.IsLocalPlayer]"
+
+					blockoverride "filter_line_label"
+					{
+						text = "CLEAR_CONSTRUCTION_QUEUE_LABEL"
+					}
+
+					blockoverride "line_size"
+					{
+						size = { @panel_width 38 }
+					}
+
+					blockoverride "filter_line_buttons"
+					{
+						button = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							onclick = "[PopupManager.AskConfirmation(ConstructionPanel.ClearFilteredConstructionQueue)]"
+							enabled = "[IsValid(ConstructionPanel.ClearFilteredConstructionQueue)]"
+							using = default_button_action
+							tooltip = "CLEAR_CONSTRUCTION_QUEUE_BUTTON_TOOLTIP"
+							text = "CLEAR_CONSTRUCTION_QUEUE_BUTTON"
+						}
+					}
+				}
+			}
+
+			widget = {
+				visible = "[GetVariableSystem.Exists( 'construction_queue_filters' )]"
+				size = { 5 5 }
+			}
+		}
+
+		# PRIVATE CONSTRUCTION QUEUE
+
+		fixedgridbox = {
+			max_update_rate = 4
+			visible = "[And(ConstructionPanel.IsShowingPrivateConstructions, Not(IsDataModelEmpty(Country.AccessPagedPrivateConstructionQueue(ConstructionPanel.AccessCurrentPrivateConstructionQueuePage(GetMetaPlayer.GetPlayedOrObservedCountry), ConstructionPanel.GetFilter))))]"
+			addcolumn = @queue_item_width
+			addrow = @queue_item_height
+			parentanchor = hcenter
+			datamodel = "[Country.AccessPagedPrivateConstructionQueue(ConstructionPanel.AccessCurrentPrivateConstructionQueuePage(GetMetaPlayer.GetPlayedOrObservedCountry), ConstructionPanel.GetFilter)]"
+
+			item = {
+				construction_queue_item = {}
+			}
+		}
+
+		# GOVERNMENT CONSTRUCTION QUEUE
+
+		fixedgridbox = {
+			max_update_rate = 4
+			visible = "[And(ConstructionPanel.IsShowingGovernmentConstructions, Not(IsDataModelEmpty(Country.AccessPagedGovernmentConstructionQueue(ConstructionPanel.AccessCurrentGovernmentConstructionQueuePage(GetMetaPlayer.GetPlayedOrObservedCountry), ConstructionPanel.GetFilter))))]"
+			addcolumn = @queue_item_width
+			addrow = @queue_item_height
+			parentanchor = hcenter
+			datamodel = "[Country.AccessPagedGovernmentConstructionQueue(ConstructionPanel.AccessCurrentGovernmentConstructionQueuePage(GetMetaPlayer.GetPlayedOrObservedCountry), ConstructionPanel.GetFilter)]"
+
+			item = {
+				construction_queue_item = {
+					draggable_behavior = {
+						draggable_id = "construction_queue_element"
+
+						drag_widget = {
+							widget = {
+								size = { 1 1 }
+
+								construction_queue_item = {
+									position = "[GuiCurrentDrag.CurrentPosition]"
+									widgetanchor = center
+								}
+							}
+						}
+					}
+
+					drop_target = {
+						accept_draggable_id = "construction_queue_element"
+						on_receive_drop = "[Execute( GetDraggedDatacontext( 'ConstructionQueueElement' ).MoveToIndex( ConstructionQueueElement.GetIndex ) )]"
+					}
+				}
+			}
+		}
+
+		empty_state = {
+			blockoverride "visible" {
+				visible = "[Not(Country.HasConstructionQueued)]"
+			}
+			blockoverride "text" {
+				text = "CONSTRUCTION_QUEUE_IS_EMPTY"
+			}
+		}
+	}
+
+	type construction_queue_item = widget {
+		size = { @queue_item_width @queue_item_height }
+		datacontext = "[ConstructionQueueElement.GetBuilding]"
+		alwaystransparent = no
+
+		# Map Highlight
+		onmousehierarchyenter = "[AccessHighlightManager.HighlightState(ConstructionQueueElement.GetState)]"
+		onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+
+		# Show more UI elements
+		onmousehierarchyenter = "[PdxGuiWidget.FindChild('building_goto').InterruptThenTriggerAnimation('hide_building_goto','show_building_goto')]"
+		onmousehierarchyleave = "[PdxGuiWidget.FindChild('building_goto').InterruptThenTriggerAnimation('show_building_goto','hide_building_goto')]"
+
+		# player government construction
+		background = {
+			using = visible_if_cqe_player_government
+			using = fade_right_entry_header_colored
+			color = "[GetDefine('NGUI','BUILDING_OWNERSHIP_COLOR_PLAYER_GOVERNMENT')]"
+		}
+
+		# player private construction
+		background = {
+			visible = "[And( ConstructionQueueElement.GetInvestorCountry.IsLocalPlayer, ConstructionQueueElement.IsPrivatelyFundedConstruction)]"
+			using = fade_right_entry_header_colored
+			color = "[GetDefine('NGUI','BUILDING_OWNERSHIP_COLOR_PLAYER_POPS')]"
+		}
+
+		# foreign bg
+		background = {
+			visible = "[Not(ConstructionQueueElement.GetInvestorCountry.IsLocalPlayer)]"
+			using = fade_right_entry_header_colored
+			color = "[GetDefine('NGUI','BUILDING_OWNERSHIP_COLOR_OTHER_COUNTRIES_GOVERNMENT')]"
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 5
+
+			textbox = {
+				name = "place_in_queue"
+				autoresize = yes
+				align = right|nobaseline
+				raw_text = "##[ConstructionQueueElement.GetQueueNumber]"
+				min_width = 25
+			}
+
+			construction_queue_goto_building = {
+				name = "constructed_building"
+				datacontext = "[ConstructionQueueElement.AccessBuilding]"
+				tooltip = "GO_TO_BUTTON_BUILDING"
+			}
+
+			margin_widget = {
+				name = "progress_and_name"
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 0 8 }
+
+				margin_widget = {
+					size = { 100% 100% }
+					margin_right = 4 #the default progressbar leaks out to the right by 4 pixels...
+
+					default_progressbar_horizontal = {
+						datacontext = "[ConstructionQueueElement.GetBuilding]"
+						size = { 100% 100% }
+						tooltip = "[ConstructionQueueElement.GetTooltip]"
+
+						blockoverride "values" {
+							value = "[ConstructionQueueElement.CalcPercentComplete]"
+							min = 0
+							max = 1
+						}
+
+						construction_queue_item_texts = {
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(ConstructionQueueElement.GetBuilding.GetState.GetConstructionEfficiencyForBuildingType(ConstructionQueueElement.GetBuilding.GetBuildingType), '(CFixedPoint)0')]"
+						}
+
+						construction_queue_item_texts = {
+							visible = "[LessThan_CFixedPoint(ConstructionQueueElement.GetBuilding.GetState.GetConstructionEfficiencyForBuildingType(ConstructionQueueElement.GetBuilding.GetBuildingType), '(CFixedPoint)0')]"
+							blockoverride "default_format" {
+								default_format = "#n"
+							}
+						}
+					}
+
+					background = {
+						visible = "[GreaterThan_CFixedPoint(ConstructionQueueElement.GetConstructionSpeed, '(CFixedPoint)0')]"
+						using = paper_bg
+						margin_right = -4
+					}
+				}
+
+				flowcontainer = {
+					position = { 8 0 }
+					parentanchor = vcenter
+					spacing = 8
+
+					textbox = {
+						autoresize = yes
+						align = left|nobaseline
+						parentanchor = vcenter
+						max_width = 200
+						elide = right
+						fontsize_min = 14
+						text = "CONSTRUCTION_QUEUE_BUILDING_IN_STATE"
+					}
+
+					button_icon_goto = {
+						parentanchor = vcenter
+						alpha = 0
+						name = building_goto
+						size = { 25 25 }
+						onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(ConstructionQueueElement.AccessBuilding)]"
+						tooltip = "GO_TO_BUTTON_BUILDING"
+
+						state = {
+							name = show_building_goto
+							delay = 0.15
+							alpha = 1
+							duration = 0.15
+							using = Animation_Curve_Default
+						}
+
+						state = {
+							name = hide_building_goto
+							alpha = 0
+							duration = 0
+							using = Animation_Curve_Default
+						}
+					}
+				}
+
+				textbox = {
+					visible = "[Not(ConstructionQueueElement.IsValidConstruction)]"
+					position = { -8 0 }
+					autoresize = yes
+					align = right|nobaseline
+					parentanchor = vcenter|right
+					raw_text = "@red_cross!"
+					tooltip = "[ConstructionQueueElement.GetTooltip]"
+				}
+			}
+
+			### PRIVATE CONSTRUCTION
+			widget = {
+				name = "private_construction_parent"
+				using = visible_if_cqe_private
+				size = { 35 35 }
+
+				# The investor building does exist
+				construction_queue_goto_building = {
+					name = "private_investor_building_actual"
+					visible = "[ConstructionQueueElement.GetInvestorBuilding.IsValid]"
+					datacontext = "[ConstructionQueueElement.GetInvestorBuilding]"
+					using = tooltip_es
+
+					tooltipwidget = {
+						FancyTooltip_Building = {
+							blockoverride "text_before" {
+								text =  "CONSTRUCTION_QUEUE_PRIVATE_INVESTMENT_TT"
+								margin_bottom = 15
+							}
+						}
+					}
+				}
+
+				# The investor building will be created when construction finishes
+				icon = {
+					datacontext = "[ConstructionQueueElement.GetInvestorBuildingType]"
+					datacontext = "[ConstructionQueueElement.GetInvestorState]"
+					size = { 35 35 }
+					visible = "[Not(ConstructionQueueElement.GetInvestorBuilding.IsValid)]"
+					texture = "[BuildingType.GetIcon]"
+					using = tooltip_es
+					tooltip = CONSTRUCTION_QUEUE_PRIVATE_INVESTMENT_VIRTUAL_BUILDING_TT
+				}
+
+				# Private Investment Icon
+				icon = {
+					texture = "gfx/interface/icons/generic_icons/privately_owned_building_icon.dds"
+					size = { 25 25 }
+					parentanchor = bottom|right
+					position = { 5 5 }
+					alwaystransparent = yes
+				}
+			}
+
+			### FOREIGN GOVERNMENT CONSTRUCTION
+			icon = {
+				name = "foreign_government_construction"
+				texture = "gfx/interface/icons/generic_icons/government_building_icon.dds"
+				size = { 35 35 }
+				using = visible_if_cqe_foreign_government
+				tooltip = CONSTRUCTION_QUEUE_FOREIGN_GOVERNMENT_CONSTRUCTION_TT
+			}
+
+			### PLAYER GOVERNMENT CONSTRUCTION
+			button_icon_round_action = {
+				name = "queue_move_up"
+				using = visible_if_cqe_player_government
+				size = { 30 30 }
+				tooltip = "MOVE_UP"
+				enabled = "[IsValid( ConstructionQueueElement.MoveUp )]" # Assumption is that it needs to be able to be moved up in order to be moved to the top also
+
+				blockoverride "icon" {
+					texture = "gfx/interface/icons/generic_icons/up_up.dds"
+				}
+
+				blockoverride "icon_size" {
+					size = { 75% 75% }
+				}
+
+				click_modifiers = {
+					ondefault = "[Execute( ConstructionQueueElement.MoveUp )]"
+					onalt = "[Execute( ConstructionQueueElement.MoveToTop )]"
+				}
+			}
+
+			button_icon_round_action = {
+				name = "queue_move_down"
+				using = visible_if_cqe_player_government
+				size = { 30 30 }
+				tooltip = "MOVE_DOWN"
+				enabled = "[IsValid( ConstructionQueueElement.MoveDown )]" # Assumption is that it needs to be able to be moved down in order to be moved to the bottom also
+
+				blockoverride "icon" {
+					texture = "gfx/interface/icons/generic_icons/down_down.dds"
+				}
+
+				blockoverride "icon_size" {
+					size = { 75% 75% }
+				}
+
+				click_modifiers = {
+					ondefault = "[Execute( ConstructionQueueElement.MoveDown )]"
+					onalt = "[Execute( ConstructionQueueElement.MoveToBottom )]"
+				}
+			}
+
+			button_icon_cancel = {
+				name = "cancel_construction"
+				using = visible_if_cqe_player_government
+				size = { 30 30 }
+				tooltip = "CANCEL_CONSTRUCTION"
+				enabled = "[IsValid( ConstructionQueueElement.CancelConstruction )]"
+				onclick = "[Execute( ConstructionQueueElement.CancelConstruction )]"
+			}
+		}
+	}
+
+	type construction_queue_goto_building = button {
+		onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+		onrightclick = "[RightClickMenuManager.ShowForBuilding(Building.AccessSelf)]"
+		size = { 35 35 }
+		texture = "[Building.GetIcon]"
+		using = tooltip_above
+	}
+}
+
+template visible_if_cqe_player_government
+{
+	visible = "[And( ConstructionQueueElement.GetInvestorCountry.IsLocalPlayer, Not(ConstructionQueueElement.IsPrivatelyFundedConstruction))]"
+}
+
+template visible_if_cqe_foreign_government
+{
+	visible = "[And( Not(ConstructionQueueElement.GetInvestorCountry.IsLocalPlayer), Not(ConstructionQueueElement.IsPrivatelyFundedConstruction))]"
+}
+
+template visible_if_cqe_private
+{
+	visible = "[ConstructionQueueElement.IsPrivatelyFundedConstruction]"
+}
+
+
+types construction_queue {
+	type construction_queue_item_texts = widget {
+		size = { 100% 100% }
+		textbox = {
+			visible = "[GreaterThan_CFixedPoint(ConstructionQueueElement.GetConstructionSpeed, '(CFixedPoint)0')]"
+			parentanchor = right|vcenter
+			align = right|nobaseline
+			position = { -70 0 }
+			autoresize = yes
+			text = "CONSTRUCTION_QUEUE_ELEMENT_ALLOCATION"
+			block "default_format" {}
+		}
+
+		textbox = {
+			visible = "[And(ConstructionQueueElement.IsValidConstruction, Not(GreaterThan_CFixedPoint(ConstructionQueueElement.GetConstructionSpeed, '(CFixedPoint)0')))]"
+			parentanchor = right|vcenter
+			align = right|nobaseline
+			position = { -8 0 }
+			max_width = 70
+			autoresize = yes
+			elide = right
+			fontsize_min = 12
+			text = "QUEUED"
+			alpha = "[TransparentIfFalse(GreaterThan_CFixedPoint(ConstructionQueueElement.GetConstructionSpeed, '(CFixedPoint)0'))]"
+			block "default_format" {}
+		}
+
+		textbox = {
+			position = { -8 0 }
+			visible = "[ConstructionQueueElement.IsCurrentlyUnderConstruction]"
+			text = "CONSTRUCTION_WEEKS_LEFT_SHORT"
+			parentanchor = right|vcenter
+			autoresize = yes
+			align = right|nobaseline
+			alpha = "[TransparentIfFalse(GreaterThan_CFixedPoint(ConstructionQueueElement.GetConstructionSpeed, '(CFixedPoint)0'))]"
+			block "default_format" {}
+		}
+	}
+}
+

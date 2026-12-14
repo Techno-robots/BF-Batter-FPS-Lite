@@ -1,0 +1,1066 @@
+types character_types {
+	type character_icon = widget {
+		parentanchor = bottom|left
+		
+		block "icon_size" {			
+			size = { 30 30 }
+		}
+		
+		# role icon (turned off by default)
+		flowcontainer = {
+			block "show_role_icon" {
+				visible = no
+			}
+			
+			icon = {
+				visible = "[Character.GetPrimaryRole.IsValid]"
+				size = { 100% 100% }
+				texture = "[Character.GetPrimaryRole.GetTexture]"
+			}
+			icon = {
+				visible = "[Not(Character.GetPrimaryRole.IsValid)]"
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/generic_icons/undecided_icon.dds"
+			}
+		}
+	}
+
+	type character_ig_icon = ig_icon {
+		datacontext = "[Character.GetInterestGroup]"
+	}
+	
+	type character_ig_button = ig_button {
+		block "interestgroup_datacontext" {
+			datacontext = "[Character.AccessInterestGroup]"
+		}
+
+		blockoverride "tooltip" {
+			tooltipwidget = {
+			 	FancyTooltip_IG = {}
+			}
+		}
+	}
+
+	### CHARACTER PORTRAIT BASE
+	type character_portrait_base = widget {
+		block "show_hat" {
+			scissor = yes
+		}
+
+		block "portrait_frame" {}
+		
+		portrait_button = {
+			parentanchor = bottom|hcenter
+			
+			block "portrait_position" {}
+			
+			block "portrait_size" {
+				size = { 80 100 }
+			}
+			
+			using = portrait_base
+			
+			block "portrait_texture" {
+				portrait_texture = "[Character.GetPortrait('environment_standard', 'camera_head', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+			}
+			
+			block "portrait_mask" {
+				mask = "gfx/interface/portraits/portrait_mask_default.dds"
+			}
+			
+			block "highlight" {
+				effectname = "NoHighlight"
+			}
+
+			block "portrait_button" {
+				button = {
+					size = { 100% 100% }
+
+					block "portrait_button_onclick" {
+						onclick = "[InformationPanelBar.OpenCharacterPanel(Character.AccessSelf)]"
+					}
+
+					block "portrait_button_onrightclick" {
+						onrightclick = "[RightClickMenuManager.ShowForCharacter(Character.AccessSelf)]"
+					}
+
+					block "character_highlight" {
+						onmousehierarchyenter = "[AccessHighlightManager.HighlightCharacter( Character.Self )]"
+						onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+					}
+				}
+			}
+		}
+
+		block "portrait_frame_on_top_of_portrait" {}
+
+		block "portrait_icons" {
+			character_icon = {}
+		}
+
+		block "tooltip" {
+			tooltipwidget = {
+				FancyTooltip_Character = {}
+			}
+		}
+	}
+
+	### CHARACTER PORTRAIT BASE WITHOUT MASK
+	type character_portrait_base_no_mask = widget {
+		block "show_hat" {
+			scissor = yes
+		}
+
+		block "portrait_frame" {}
+		
+		portrait_button = {
+			parentanchor = bottom|hcenter
+			
+			block "portrait_position" {}
+			
+			block "portrait_size" {
+				size = { 80 100 }
+			}
+			
+			using = portrait_base
+			
+			block "portrait_texture" {
+				portrait_texture = "[Character.GetPortrait('environment_front_generals_right', 'camera_head', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+			}
+			
+			block "portrait_mask" {
+				mask = "gfx/interface/portraits/portrait_mask_no_fade_bottom.dds"
+			}
+			
+			block "portrait_onhover_highlight" {
+				effectname = "NoHighlight"
+			}
+
+			block "portrait_button" {}
+		}
+
+		block "portrait_icons" {
+			character_icon = {}
+		}
+
+		block "tooltip" {
+			tooltipwidget = {
+				FancyTooltip_Character = {}
+			}
+		}
+	}
+
+	### NOTE: ALL PORTRAIT WIDGETS ARE SMALLER IN HEIGHT BECAUSE IT CUTS HIGH HATS. USE BLOCKOVERRIDE (show_hat) TO SHOW HAT WHERE IT DOES NOT COVER ANY INFO ABOVE THE PORTRAIT.
+	### ( this is because we do not want high hats to take up a big space in the layouts so that the rest of the portrait (face/body) becomes really small )
+	
+	### TORSO BASE
+	type character_portrait_base_torso = character_portrait_base {
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('characters_portrait_environment', 'camera_torso', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+
+		blockoverride "portrait_mask" {
+			block "torso_portrait_mask" {
+				mask = "gfx/interface/portraits/portrait_frame_torso_mask.dds"
+			}
+		}
+	}
+
+	type character_portrait_base_torso_tsarpoint = character_portrait_base {
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('characters_portrait_environment', 'camera_torso', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+
+		blockoverride "portrait_mask" {
+			block "torso_portrait_mask" {
+				mask = "gfx/interface/portraits/portrait_frame_torso_mask_tsarpoint.dds"
+			}
+		}
+	}
+	
+	### TORSO SIZES
+	
+	#240x320
+	type character_portrait_xl_torso = character_portrait_base_torso {
+		size = { 290 320 } #+50 +28 (space for frame)
+
+		blockoverride "portrait_position" {
+			position = { 0 -28 }
+		}
+
+		blockoverride "portrait_frame" {
+			icon = {
+				visible="[Not(Character.IsHistorical)]"
+				texture = "gfx/interface/portraits/portrait_frame_torso.dds"
+				size = { 100% 320 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+			
+			icon = {
+				visible="[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_info_link.dds"
+				size = { 100% 320 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible="[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_no_info_link.dds"
+				size = { 100% 320 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+		}
+
+		blockoverride "portrait_size" {
+			size = { 240 352 } #+32 (extra space for high hats)
+		}
+	}
+
+	type character_portrait_xl_torso_historical_info_link = character_portrait_xl_torso {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical.dds"
+		}
+	}
+
+	type character_portrait_xl_torso_historical_no_info_link = character_portrait_xl_torso {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical_no_info_link.dds"
+		}
+	}
+
+	type character_portrait_xl_torso_tsarpoint = character_portrait_base_torso_tsarpoint {
+		size = { 300 384 } #+50 +28 (space for frame)
+
+		blockoverride "portrait_position" {
+			position = { 0 -28 }
+		}
+
+		blockoverride "portrait_frame" {
+			icon = {
+				visible="[Not(Character.IsHistorical)]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_tsarpoint.dds"
+				size = { 100% 366 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible="[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_info_link_tsarpoint.dds"
+				size = { 100% 366 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible="[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_no_info_link_tsarpoint.dds"
+				size = { 100% 366 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+		}
+
+		blockoverride "portrait_size" {
+			size = { 240 352 } #+32 (extra space for high hats)
+		}
+	}
+
+	type character_portrait_xl_torso_tsarpoint_historical_info_link = character_portrait_xl_torso_tsarpoint {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical.dds"
+		}
+	}
+
+	type character_portrait_xl_torso_tsarpoint_historical_no_info_link = character_portrait_xl_torso_tsarpoint {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical_no_info_link.dds"
+		}
+	}
+
+	#180x240
+	type character_portrait_large_torso = character_portrait_base_torso {
+		size = { 217 261 } #+37 +21 (space for frame)
+
+		blockoverride "portrait_position" {
+			position = { 0 -21 }
+		}
+
+		blockoverride "portrait_frame" {
+			icon = {
+				visible="[Not(Character.IsHistorical)]"
+				texture = "gfx/interface/portraits/portrait_frame_torso.dds"
+				size = { 100% 240 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible="[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_info_link.dds"
+				size = { 100% 240 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible="[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_no_info_link.dds"
+				size = { 100% 240 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+		}
+
+		blockoverride "portrait_size" {
+			size = { 180 250 } #+24 (extra space for high hats)
+		}
+	}
+
+	type character_portrait_large_torso_historical_info_link = character_portrait_large_torso {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical.dds"
+		}
+	}
+
+	type character_portrait_large_torso_historical_no_info_link = character_portrait_large_torso {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical_no_info_link.dds"
+		}
+	}
+
+	#180x240
+	type character_portrait_large_torso_tsarpoint = character_portrait_base_torso {
+		size = { 217 261 } #+37 +21 (space for frame)
+
+		blockoverride "portrait_position" {
+			position = { 0 -21 }
+		}
+
+		blockoverride "portrait_frame" {
+			icon = {
+				visible="[Not(Character.IsHistorical)]"
+				texture = "gfx/interface/portraits/portrait_frame_torso.dds"
+				size = { 100% 240 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible="[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_info_link_tsarpoint.dds"
+				size = { 100% 240 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible="[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+				texture = "gfx/interface/portraits/portrait_frame_torso_historical_no_info_link_tsarpoint.dds"
+				size = { 100% 240 }
+				parentanchor = bottom|hcenter
+
+				using = naval_commander_color
+			}
+		}
+
+		blockoverride "portrait_size" {
+			size = { 180 250 } #+24 (extra space for high hats)
+		}
+	}
+	
+	#120x160
+	type character_portrait_medium_torso = character_portrait_base_torso {
+		size = { 145 174 } #+25 +14 (space for frame)
+
+		blockoverride "portrait_position" {
+			position = { 0 -14 }
+		}
+
+		blockoverride "portrait_frame" {
+			block "medium_torso_portrait_frame" {
+				icon = {
+					visible="[Not(Character.IsHistorical)]"
+					texture = "gfx/interface/portraits/portrait_frame_torso.dds"
+					size = { 100% 160 }
+					parentanchor = bottom|hcenter
+
+					using = naval_commander_color
+				}
+
+				icon = {
+					visible="[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+					texture = "gfx/interface/portraits/portrait_frame_torso_historical_info_link.dds"
+					size = { 100% 160 }
+					parentanchor = bottom|hcenter
+
+					using = naval_commander_color
+				}
+
+				icon = {
+					visible="[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+					texture = "gfx/interface/portraits/portrait_frame_torso_historical_no_info_link.dds"
+					size = { 100% 160 }
+					parentanchor = bottom|hcenter
+
+					using = naval_commander_color
+				}
+			}
+		}
+
+		blockoverride "portrait_size" {
+			block "medium_torso_portrait_size"
+			{
+				size = { 120 176 } #+16 (extra space for high hats)
+			}
+		}
+
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical_no_info_link.dds"
+		}
+	}
+
+	type character_portrait_medium_torso_historical_info_link = character_portrait_medium_torso {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical.dds"
+		}
+	}
+
+	type character_portrait_medium_torso_historical_no_info_link = character_portrait_medium_torso {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical_no_info_link.dds"
+		}
+	}
+
+	type character_portrait_medium_torso_tsarpoint = character_portrait_base_torso {
+		size = { 145 174 } #+25 +14 (space for frame)
+
+		blockoverride "portrait_position" {
+			position = { 0 -14 }
+		}
+
+		blockoverride "portrait_frame" {
+			block "medium_torso_portrait_frame" {
+				icon = {
+					visible="[Not(Character.IsHistorical)]"
+					texture = "gfx/interface/portraits/portrait_frame_torso.dds"
+					size = { 100% 160 }
+					parentanchor = bottom|hcenter
+
+					using = naval_commander_color
+				}
+
+				icon = {
+					visible="[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+					texture = "gfx/interface/portraits/portrait_frame_torso_historical_info_link.dds"
+					size = { 100% 160 }
+					parentanchor = bottom|hcenter
+
+					using = naval_commander_color
+				}
+
+				icon = {
+					visible="[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+					texture = "gfx/interface/portraits/portrait_frame_torso_historical_no_info_link.dds"
+					size = { 100% 160 }
+					parentanchor = bottom|hcenter
+
+					using = naval_commander_color
+				}
+			}
+		}
+
+			blockoverride "portrait_size" {
+				block "medium_torso_portrait_size" {
+					size = { 120 176 } #+16 (extra space for high hats)
+				}
+			}
+	}
+
+	type character_portrait_medium_torso_tsarpoint_historical_info_link = character_portrait_medium_torso_tsarpoint {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical.dds"
+		}
+	}
+
+	type character_portrait_medium_torso_tsarpoint_historical_no_info_link = character_portrait_medium_torso_tsarpoint {
+		blockoverride "torso_portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_torso_mask_historical_no_info_link.dds"
+		}
+	}
+
+	### HEAD ( use for smaller areas in the UI, where torso does not fit )
+	
+	### HEAD BASE
+	type character_portrait_base_head = character_portrait_base {
+
+		blockoverride "portrait_mask" {
+			mask = "gfx/interface/portraits/portrait_frame_head_mask.dds"
+		}
+
+		blockoverride "portrait_frame" {
+			icon = {
+				visible = "[Not(Character.IsHistorical)]"
+				size = { 100% 100% }
+				using = generic_highlight
+				using = naval_commander_color
+
+				block "frame_texture_generated" {
+					texture = "gfx/interface/portraits/portrait_frame_head.dds"
+				}
+			}
+
+			icon = {
+				visible = "[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+				size = { 100% 100% }
+				using = generic_highlight
+				using = naval_commander_color
+
+				block "frame_texture_historical" {
+					texture = "gfx/interface/portraits/portrait_frame_head_historical_info_link.dds"
+				}
+			}
+
+			icon = {
+				visible = "[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+				size = { 100% 100% }
+				using = generic_highlight
+				using = naval_commander_color
+
+				block "frame_texture_historical" {
+					texture = "gfx/interface/portraits/portrait_frame_head_historical_no_info_link.dds"
+				}
+			}
+		}
+
+		block "rank_icon" {
+			rank_icon = {
+				visible = "[Character.IsCommander]"
+				parentanchor = bottom|right
+				position = { -2 0 }
+			}
+		}
+
+		block "additional_icons" {}
+	}
+	
+	### ADD CHARACTER BUTTON
+	type add_character_button = button {
+		size = { 100 100 }
+		texture = "gfx/interface/portraits/portrait_frame_head.dds"
+		using = tooltip_above
+
+		block "tooltip" {}
+		
+		### Made into a button to get the onhover highlight a button have on the icon too
+		button = {
+			size = { 50% 50% }
+			texture = "gfx/interface/buttons/button_icons/plus.dds"
+			parentanchor = center
+			block "onclick" {}
+		}
+
+		block "onclick" {}
+	}
+
+	type add_character_button_long = button {
+		using = default_button
+		size = { 240 45 }
+		block "onclick" {}
+
+		flowcontainer = {
+			parentanchor = vcenter
+
+			block "flowcontainer_position" {
+				position = { 5 0 }
+			}
+
+			block "spacing" {
+				spacing = 2
+			}
+
+			icon = {
+				parentanchor = vcenter
+				texture = "gfx/interface/buttons/button_icons/plus.dds"
+				
+				block "icon_size" {
+					size = { 25 25 }
+				}
+			}
+
+			textbox = {
+				parentanchor = vcenter
+				autoresize = yes
+				fontsize_min = 14
+				elide = right
+				align = nobaseline
+
+				block "text_left_margin" {
+					margin_left = 15
+				}
+				
+				block "recruit_character_text_max_width" {
+					max_width = 215
+				}
+				
+				block "recruit_character_text" {
+					text = "RECRUIT_GENERAL_BUTTON"
+				}
+			}
+		}
+
+		add_character_button = {
+			parentanchor = vcenter
+			position = { -15 0 }
+			alwaystransparent = yes
+
+			block "character_frame_size" {
+				size = { 50 50 }
+			}
+		}
+	}
+
+	### HEAD SIZES
+	type character_portrait_large = character_portrait_base_head {
+		size = { 110 110 }
+		blockoverride "portrait_size" {
+			size = { 110 120 }
+		}
+		blockoverride "icon_size" {
+			size = { 38 38 }
+		}
+	}
+	
+	type character_portrait_medium = character_portrait_base_head {
+		size = { 80 80 }
+		blockoverride "portrait_size" {
+			size = { 80 88 }
+		}
+		blockoverride "icon_size" {
+			size = { 34 34 }
+		}
+
+		blockoverride "rank_icon" {
+			rank_icon = {
+				visible = "[Character.IsCommander]"
+				parentanchor = bottom|right
+				blockoverride "icon_size" {
+					size = { 30 30 }
+				}
+			}
+		}
+
+		blockoverride "additional_icons" {
+			block "ig_button" {
+				ig_button = {
+					datacontext = "[Character.AccessInterestGroup]"
+					size = { 30 30 }
+					parentanchor = bottom
+					using = tooltip_se
+					blockoverride "in_government_icon"{}
+				}
+			}
+		}
+	}
+
+	type character_portrait_small_with_rank = character_portrait_base_head {
+		size = { 40 40 }
+		blockoverride "portrait_size" {
+			size = { 40 44 }
+		}
+		blockoverride "icon_size" {
+			size = { 22 22 }
+		}
+
+		blockoverride "rank_icon" {}
+	}
+
+
+	
+	type character_portrait_small2 = character_portrait_base_head {
+		size = { 60 60 }
+		blockoverride "portrait_size" {
+			size = { 60 66 }
+		}
+		blockoverride "icon_size" {
+			size = { 24 24 }
+		}
+	}
+
+	type character_portrait_small = character_portrait_base_head {
+		size = { 40 40 }
+		blockoverride "portrait_size" {
+			size = { 40 44 }
+		}
+		blockoverride "icon_size" {
+			size = { 18 18 }
+		}
+		blockoverride "frame_texture_generated" {
+			texture = "gfx/interface/portraits/portrait_frame_head_small.dds"
+		}
+		blockoverride "portrait_frame" {
+			icon = {
+				visible = "[Not(Character.IsHistorical)]"
+				block "frame_texture_generated" {
+					texture = "gfx/interface/portraits/portrait_frame_head.dds"
+				}
+				size = { 100% 100% }
+
+				using = generic_highlight
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible = "[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+				block "frame_texture_historical" {
+					texture = "gfx/interface/portraits/portrait_frame_head_historical_info_link.dds"
+				}
+				size = { 100% 100% }
+
+				using = generic_highlight
+				using = naval_commander_color
+			}
+		}
+
+		blockoverride "rank_icon" {}
+	}
+
+	type character_portrait_mini = character_portrait_base_head {
+		size = { 30 30 }
+		blockoverride "portrait_size" {
+			size = { 30 33 }
+		}
+		blockoverride "portrait_icons" {} #too small for icons
+		blockoverride "rank_icon" {} #too small for icons, yet for some reason this is not in the same block as the other icons
+
+		blockoverride "frame_texture_generated" {
+			texture = "gfx/interface/portraits/portrait_frame_head_small.dds"
+		}
+		blockoverride "portrait_frame" {
+			icon = {
+				visible = "[Not(Character.IsHistorical)]"
+				block "frame_texture_generated" {
+					texture = "gfx/interface/portraits/portrait_frame_head.dds"
+				}
+				size = { 100% 100% }
+
+				using = generic_highlight
+				using = naval_commander_color
+			}
+
+			icon = {
+				visible = "[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+				block "frame_texture_historical" {
+					texture = "gfx/interface/portraits/portrait_frame_head_historical_info_link.dds"
+				}
+				size = { 100% 100% }
+
+				using = generic_highlight
+				using = naval_commander_color
+			}
+		}
+	}
+
+	### SPECIAL FOR SITUATIONS/EVENTS (these show more of the torso and have their own special frames)
+	type character_portrait_situation_1char = character_portrait_base {
+		size = { 520 600 }
+		blockoverride "portrait_size" {
+			size = { 520 650 }
+		}
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('environment_event_01', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+	}
+
+	type character_portrait_frankenstein_situation_1char = character_portrait_base {
+		size = { 520 600 }
+		blockoverride "portrait_size" {
+			size = { 520 650 }
+		}
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('environment_standard_V1', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+	}
+
+	type character_portrait_duel_01 = character_portrait_base {
+		size = { 250 390 }
+		blockoverride "portrait_size" {
+			size = { 250 420 }
+		}
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('environment_event_01', 'camera_duel_01', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+	}
+
+	type character_portrait_duel_02 = character_portrait_base {
+		size = { 250 390 }
+		blockoverride "portrait_size" {
+			size = { 250 420 }
+		}
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('environment_event_01', 'camera_duel_02', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+	}
+	
+	### SPECIAL FOR COMMANDERS IN BATTLES/FRONTS (these show more of the torso and have no frame and also they have different lightning/vs poses)
+	type character_portrait_front_vs_right = character_portrait_base_no_mask {
+		size = { 270 360 }
+		blockoverride "portrait_size" {
+			size = { 350 390 }
+		}
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('environment_front_generals_right', 'camera_event_right', 'commander_vs_right', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+		blockoverride "portrait_icons" {}
+		blockoverride "show_hat" {}
+
+		blockoverride "portrait_button" {
+			button = {
+				size = { 100% 100% }
+
+				block "portrait_button_onclick" {
+					onclick = "[InformationPanelBar.OpenCharacterPanel(Character.AccessSelf)]"
+				}
+
+				block "portrait_button_onrightclick" {
+					onrightclick = "[RightClickMenuManager.ShowForCharacter(Character.AccessSelf)]"
+				}
+			}
+		}
+
+		blockoverride "portrait_onhover_highlight" {}
+	}
+
+	type character_portrait_front_vs_left = character_portrait_base_no_mask {
+		size = { 270 360 }
+		blockoverride "portrait_size" {
+			size = { 350 390 }
+		}
+		blockoverride "portrait_texture" {
+			portrait_texture = "[Character.GetPortrait('environment_front_generals_left', 'camera_event_left', 'commander_vs_left', GetPortraitRenderSize(PdxGuiWidget.Self))]"
+		}
+		blockoverride "portrait_icons" {}
+		blockoverride "show_hat" {}
+
+		blockoverride "portrait_button" {
+			button = {
+				size = { 100% 100% }
+
+				block "portrait_button_onclick" {
+					onclick = "[InformationPanelBar.OpenCharacterPanel(Character.AccessSelf)]"
+				}
+
+				block "portrait_button_onrightclick" {
+					onrightclick = "[RightClickMenuManager.ShowForCharacter(Character.AccessSelf)]"
+				}
+			}
+		}
+
+		blockoverride "portrait_onhover_highlight" {}
+	}
+	
+	### POP PORTRAITS
+	type pop_portrait_base = character_portrait_base {
+		size = { 80 100 }
+		
+		blockoverride "portrait_texture"
+		{
+			block "pop_portrait_texture" {
+				# Always use Cached portraits by default (better for performance and they can't be animated)
+				portrait_texture = "[Pop.GetTypedPortrait('environment_standard', 'camera_head', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'random_adult', '(int32)-1')]"
+				
+				# GetTypedPortrait will return the specified type, and age.
+				#  Valid types are 'male', 'female', 'boy', 'girl', 'random_adult', 'random_child', 'scripted'. Scripted uses the same scripted weights as GetPortrait (i.e. based on laws etc)
+				#  Valid values for age are 0-100 (years), or -1 to use the scripted age.
+				#  Valid values for pose are defined in common/genes/99_genes_special.txt. Empty will use the default pose.
+				# portrait_texture = "[Pop.GetTypedPortrait('environment_standard', 'camera_head', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'random_adult', '(int32)30')]"
+			}
+		}
+		blockoverride "portrait_icons" {}
+		blockoverride "tooltip" {}
+		blockoverride "show_hat" {}
+
+		# Override click/hover effects since we don't set a character context for these
+		blockoverride "portrait_button" {
+			block "portrait_button" {
+				button = {
+					size = { 100% 100% }
+				}
+			}
+		}
+	}
+	
+	### BIG (animated)
+	type pop_portrait_big = pop_portrait_base {
+		size = { 250 400 }
+		blockoverride "portrait_size" {
+			size = { 430 430 }
+		}
+		blockoverride "pop_portrait_texture" {
+			block "pop_portrait_texture" {
+				portrait_texture = "[Pop.GetTypedPortrait('environment_standard', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'random_adult', '(int32)-1')]"
+			}
+		}
+	}
+	
+	type pop_portrait_big_female = pop_portrait_big {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'female', '(int32)-1')]"
+		}
+
+		blockoverride "portrait_mask" {
+			mask = "gfx/interface/portraits/pop_portrait_mask_panel.dds"
+		}
+
+	}
+	
+	type pop_portrait_big_male = pop_portrait_big {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'male', '(int32)-1')]"
+			# Make males slightly taller
+			size = { 440 440 }
+		}
+		
+		blockoverride "portrait_mask" {
+			mask = "gfx/interface/portraits/pop_portrait_mask_panel.dds"
+		}
+	}
+
+	### MEDIUM (animated)
+	type pop_portrait_medium = pop_portrait_base {
+		size = { 140 205 }
+		blockoverride "portrait_size" {
+			size = { 225 225 }
+		}
+		blockoverride "pop_portrait_texture" {
+			block "pop_portrait_texture" {
+				portrait_texture = "[Pop.GetTypedPortrait('environment_standard', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'random_adult', '(int32)-1')]"
+			}
+		}
+	}
+	
+	type pop_portrait_medium_female = pop_portrait_medium {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'female', '(int32)-1')]"
+		}
+	}
+	
+	type pop_portrait_medium_male = pop_portrait_medium {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'male', '(int32)-1')]"
+			
+			# Make males slightly taller
+			size = { 230 230 }
+		}
+		block "portrait_mask" {}
+	}
+
+	### SMALL (animated)
+
+	type pop_portrait_small = pop_portrait_base {
+		size = { 85 95 }
+
+		blockoverride "pop_portrait_texture" {
+			block "pop_portrait_texture" {
+				portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'random_adult', '(int32)-1')]"
+			}
+		}
+	}
+
+	type pop_portrait_small_female = pop_portrait_small {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'female', '(int32)-1')]"
+		}
+	}
+
+	type pop_portrait_small_male = pop_portrait_small {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'male', '(int32)-1')]"
+			
+			# Make males slightly taller
+			size = { 82 102 }
+		}
+	}
+
+
+	### SIMPLE (non-animated and cached, for long lists etc)
+	type pop_portrait_simple = pop_portrait_base {
+		size = { 85 95 }
+
+		blockoverride "pop_portrait_texture" {
+			block "pop_portrait_texture" {
+				portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'random_adult', '(int32)-1')]"
+			}
+		}
+	}
+
+	type pop_portrait_simple_female = pop_portrait_simple {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'female', '(int32)-1')]"
+		}
+	}
+
+	type pop_portrait_simple_male = pop_portrait_simple {
+		blockoverride "pop_portrait_texture" {
+			portrait_texture = "[Pop.GetTypedPortrait('small_pop_environment', 'camera_body', 'idle', GetPortraitRenderSize(PdxGuiWidget.Self), 'male', '(int32)-1')]"
+			
+			# Make males slightly taller
+			size = { 82 102 }
+		}
+	}
+}
+
+template portrait_base
+{
+	pop_out = no
+	block "grayscale" {
+		grayscale = no # "[Not(Character.IsAlive)]"
+	}
+
+	gfxtype = portraitbuttongfx
+	shaderfile = "gfx/FX/jomini/gui_portrait.shader"
+
+	intersectionmask = no
+
+	background_texture = "gfx/portraits/portrait_transparent.dds"
+	texture = "gfx/portraits/portrait_transparent.dds"
+
+	block "portrait_transformation"
+	{
+		portrait_scale = { 1.0 1.0 }
+		portrait_offset = { 0.0 0.0 }
+	}
+}
+
+# Blue overlay for Admirals
+template naval_commander_color
+{
+	modify_texture = {
+		texture = "gfx/interface/selections/generic_highlight_X.dds"
+		spriteType = Corneredstretched
+		spriteborder = { 0 0 }
+		blend_mode = overlay
+		block "naval_color_visible" {
+			visible = "[Character.IsAdmiral]"
+		}
+	}
+}
+
+template visible_if_either_current_or_next_order
+{
+	visible = "[Or(Or(ObjectsEqual(Character.GetOrderType.Self, CommanderOrderType.Self), ObjectsEqual(Character.GetNextOrderType.Self, CommanderOrderType.Self)), Not(StringIsEmpty(GetDesc( Character.SelectOrder( CommanderOrderType.Self )))))]"
+}

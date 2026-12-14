@@ -1,0 +1,255 @@
+﻿je_trans_siberian_railway = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	group = je_group_russia_expansion
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		NOT = { has_global_variable = trans_siberian_done }
+		owns_entire_state_region = STATE_MOSCOW
+		any_state_in_siberia = {
+			percent >= 0.5
+			owner = ROOT
+		}
+	}
+
+	possible = {
+		has_technology_researched = railways
+		any_state_in_trans_siberian_line = {
+			percent >= 0.85
+			owner = ROOT
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_state_in_trans_siberian_line = {
+				has_building = building_railway
+				percent = 1
+			}
+			OR = {
+				AND = {
+					any_scope_state = {
+						state_region = s:STATE_YAKUTSK
+						has_building = building_railway
+					}
+					any_scope_state = {
+						state_region = s:STATE_OKHOTSK
+						has_building = building_railway
+					}
+				}
+				AND = {
+					any_scope_state = {
+						state_region = s:STATE_AMUR
+						has_building = building_railway
+					}
+					any_scope_state = {
+						state_region = s:STATE_OUTER_MANCHURIA
+						has_building = building_railway
+					}
+				}
+			}
+		}
+		effect = {
+			set_global_variable = trans_siberian_done
+			trigger_event = { id = major_railways.1 }
+			show_as_tooltip = {
+				if = {
+					limit = {
+						has_journal_entry = je_tsarpoints_master
+					}
+					je_tsarpoints_add_med = yes
+				}
+			}
+		}
+	}
+
+	weight = 50
+}
+
+je_trans_continental_railway = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	group = je_group_usa_manifest_destiny
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		NOT = { has_global_variable = trans_continental_done }
+		owns_entire_state_region = STATE_NEW_YORK
+		s:STATE_NEBRASKA = {
+			any_scope_state = {
+				owner ?= ROOT
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = railways
+		owns_entire_state_region = STATE_NEBRASKA
+		owns_entire_state_region = STATE_CALIFORNIA
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_NEBRASKA
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_WYOMING
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_UTAH
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_NEVADA
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_CALIFORNIA
+				has_building = building_railway
+			}
+		}
+		effect = {
+			set_global_variable = trans_continental_done
+			trigger_event = { id = major_railways.2 }
+		}
+	}
+
+	weight = 50
+}
+
+je_canada_pacific_railway = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	group = je_group_historical_content
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		NOT = { has_global_variable = canada_pacific_done }
+		OR = {
+			s:STATE_QUEBEC = {
+				any_scope_state = {
+					owner ?= ROOT
+				}
+			}
+			s:STATE_BRITISH_COLUMBIA = {
+				any_scope_state = {
+					owner ?= ROOT
+				}
+			}
+			s:STATE_ONTARIO = {
+				any_scope_state = {
+					owner ?= ROOT
+				}
+			}
+			s:STATE_ALBERTA = {
+				any_scope_state = {
+					owner ?= ROOT
+				}
+			}
+			s:STATE_SASKATCHEWAN = {
+				any_scope_state = {
+					owner ?= ROOT
+				}
+			}
+			s:STATE_MANITOBA = {
+				any_scope_state = {
+					owner ?= ROOT
+				}
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = railways
+		s:STATE_QUEBEC = {
+			any_scope_state = {
+				owner ?= ROOT
+			}
+		}
+		s:STATE_BRITISH_COLUMBIA = {
+			any_scope_state = {
+				owner ?= ROOT
+			}
+		}
+		s:STATE_ONTARIO = {
+			any_scope_state = {
+				owner ?= ROOT
+			}
+		}
+		s:STATE_ALBERTA = {
+			any_scope_state = {
+				owner ?= ROOT
+			}
+		}
+		s:STATE_SASKATCHEWAN = {
+			any_scope_state = {
+				owner ?= ROOT
+			}
+		}
+		s:STATE_MANITOBA = {
+			any_scope_state = {
+				owner ?= ROOT
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_QUEBEC
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_BRITISH_COLUMBIA
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_ONTARIO
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_ALBERTA
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_SASKATCHEWAN
+				has_building = building_railway
+			}
+			any_scope_state = {
+				state_region = s:STATE_MANITOBA
+				has_building = building_railway
+			}
+		}
+		effect = {
+			set_global_variable = canada_pacific_done
+			trigger_event = { id = major_railways.3 }
+		}
+	}
+
+	weight = 50
+}

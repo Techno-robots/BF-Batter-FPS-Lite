@@ -1,0 +1,9 @@
+﻿# Victoria 3 Ultimate Optimizer v4.2 — Fog of War Render Target Defines
+# Placed in common/defines/jomini/ with zz_ prefix so it loads after vanilla common/defines/jomini/fog_of_war.txt.
+
+NFogOfWar = {
+	# Decorative drifting clouds are disabled in fog_of_war.fxh; minimize unused render target.
+	TEXTURE_WIDTH = 64
+	TEXTURE_HEIGHT = 32
+	SAMPLE_COUNT = 1
+}

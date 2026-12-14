@@ -1,0 +1,231 @@
+﻿# Victoria 3 Ultimate Optimizer v2.0 — Pop Fragmentation Consolidation Effects
+# Preserves 100% total population, workforce, jobs, and GDP by folding fragmented non-homeland
+# micro-pops into the owner's primary culture & state religion so the engine merges them.
+
+vic3_opt_consolidate_country_pops_light = {
+	random_primary_culture = {
+		save_temporary_scope_as = vic3_opt_target_culture
+	}
+	religion = {
+		save_temporary_scope_as = vic3_opt_target_religion
+	}
+	if = {
+		limit = {
+			exists = scope:vic3_opt_target_culture
+			exists = scope:vic3_opt_target_religion
+		}
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			state_region = {
+				save_temporary_scope_as = vic3_opt_state_region
+			}
+			every_scope_pop = {
+				limit = {
+					total_size <= 100
+					NOT = { is_pop_type = slaves }
+					OR = {
+						pop_has_primary_culture = no
+						has_state_religion = no
+					}
+					NOT = {
+						scope:vic3_opt_state_region = {
+							is_homeland = prev.culture
+						}
+					}
+				}
+				if = {
+					limit = { pop_has_primary_culture = no }
+					change_pop_culture = {
+						target = scope:vic3_opt_target_culture
+						value = 1
+					}
+				}
+				if = {
+					limit = { has_state_religion = no }
+					change_pop_religion = {
+						target = scope:vic3_opt_target_religion
+						value = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+vic3_opt_consolidate_country_pops_turbo = {
+	random_primary_culture = {
+		save_temporary_scope_as = vic3_opt_target_culture
+	}
+	religion = {
+		save_temporary_scope_as = vic3_opt_target_religion
+	}
+	if = {
+		limit = {
+			exists = scope:vic3_opt_target_culture
+			exists = scope:vic3_opt_target_religion
+		}
+		every_scope_state = {
+			state_region = {
+				save_temporary_scope_as = vic3_opt_state_region
+			}
+			every_scope_pop = {
+				limit = {
+					total_size <= 500
+					NOT = { is_pop_type = slaves }
+					OR = {
+						pop_has_primary_culture = no
+						has_state_religion = no
+					}
+					NOT = {
+						scope:vic3_opt_state_region = {
+							is_homeland = prev.culture
+						}
+					}
+				}
+				if = {
+					limit = { pop_has_primary_culture = no }
+					change_pop_culture = {
+						target = scope:vic3_opt_target_culture
+						value = 1
+					}
+				}
+				if = {
+					limit = { has_state_religion = no }
+					change_pop_religion = {
+						target = scope:vic3_opt_target_religion
+						value = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+vic3_opt_consolidate_country_pops_extreme = {
+	random_primary_culture = {
+		save_temporary_scope_as = vic3_opt_target_culture
+	}
+	religion = {
+		save_temporary_scope_as = vic3_opt_target_religion
+	}
+	if = {
+		limit = {
+			exists = scope:vic3_opt_target_culture
+			exists = scope:vic3_opt_target_religion
+		}
+		every_scope_state = {
+			state_region = {
+				save_temporary_scope_as = vic3_opt_state_region
+			}
+			every_scope_pop = {
+				limit = {
+					total_size <= 2500
+					NOT = { is_pop_type = slaves }
+					OR = {
+						pop_has_primary_culture = no
+						has_state_religion = no
+					}
+					NOT = {
+						scope:vic3_opt_state_region = {
+							is_homeland = prev.culture
+						}
+					}
+				}
+				if = {
+					limit = { pop_has_primary_culture = no }
+					change_pop_culture = {
+						target = scope:vic3_opt_target_culture
+						value = 1
+					}
+				}
+				if = {
+					limit = { has_state_religion = no }
+					change_pop_religion = {
+						target = scope:vic3_opt_target_religion
+						value = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+vic3_opt_consolidate_country_pops_1pct = {
+	random_primary_culture = {
+		save_temporary_scope_as = vic3_opt_target_culture
+	}
+	religion = {
+		save_temporary_scope_as = vic3_opt_target_religion
+	}
+	if = {
+		limit = {
+			exists = scope:vic3_opt_target_culture
+			exists = scope:vic3_opt_target_religion
+		}
+		every_scope_state = {
+			save_temporary_scope_as = vic3_opt_curr_state
+			save_temporary_scope_value_as = {
+				name = vic3_opt_1pct_cap
+				value = {
+					value = state_population
+					multiply = 0.01
+					add = 1
+				}
+			}
+			every_scope_pop = {
+				limit = {
+					total_size < scope:vic3_opt_1pct_cap
+					NOT = { is_pop_type = slaves }
+					OR = {
+						pop_has_primary_culture = no
+						has_state_religion = no
+					}
+				}
+				if = {
+					limit = {
+						pop_has_primary_culture = no
+						scope:vic3_opt_curr_state = {
+							culture_percent_state = {
+								target = prev.culture
+								value < 0.01
+							}
+						}
+					}
+					change_pop_culture = {
+						target = scope:vic3_opt_target_culture
+						value = 1
+					}
+				}
+				if = {
+					limit = {
+						has_state_religion = no
+						scope:vic3_opt_curr_state = {
+							religion_percent_state = {
+								target = prev.religion
+								value < 0.01
+							}
+						}
+					}
+					change_pop_religion = {
+						target = scope:vic3_opt_target_religion
+						value = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+vic3_opt_retire_idle_exiles_now = {
+	every_character_in_exile_pool = {
+		limit = {
+			is_historical = no
+			is_immortal = no
+			age >= 55
+			NOT = { has_variable = exile_pool_culling_immunity }
+		}
+		retire_character = yes
+	}
+}

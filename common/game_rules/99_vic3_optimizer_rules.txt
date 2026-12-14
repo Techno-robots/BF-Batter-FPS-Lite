@@ -1,0 +1,38 @@
+﻿# Victoria 3 Ultimate Optimizer v4.1 — Performance Game Rules
+# Default: <1% State Minority Assimilation (Yearly). Select "Vanilla Balance (Off)" to disable pop consolidation.
+
+vic3_opt_pop_merger = {
+	default = vic3_opt_pop_merger_1pct
+
+	vic3_opt_pop_merger_off = {
+		flag = vic3_opt_pop_merger_off
+	}
+
+	vic3_opt_pop_merger_1pct = {
+		flag = vic3_opt_pop_merger_1pct
+	}
+
+	vic3_opt_pop_merger_light = {
+		flag = vic3_opt_pop_merger_light
+	}
+
+	vic3_opt_pop_merger_turbo = {
+		flag = vic3_opt_pop_merger_turbo
+	}
+
+	vic3_opt_pop_merger_extreme = {
+		flag = vic3_opt_pop_merger_extreme
+	}
+}
+
+vic3_opt_exile_cleanup = {
+	default = vic3_opt_exile_cleanup_on
+
+	vic3_opt_exile_cleanup_off = {
+		flag = vic3_opt_exile_cleanup_off
+	}
+
+	vic3_opt_exile_cleanup_on = {
+		flag = vic3_opt_exile_cleanup_on
+	}
+}

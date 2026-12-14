@@ -1,0 +1,114 @@
+﻿# Victoria 3 Ultimate Optimizer v4.2 — Crash-Proof GPU + CPU Simulation Defines
+# Works immediately in both new campaigns and existing late-game saves.
+
+# NFogOfWar overrides live in common/defines/jomini/zz_vic3_optimizer_fow.txt so they load after vanilla common/defines/jomini/fog_of_war.txt.
+
+NGraphics = {
+	# Reduce main-thread polling overhead without visual degradation.
+	ALERTS_FRAMES_BETWEEN_UPDATES = 20
+	COA_FLAGS_FRAMES_BETWEEN_UPDATES = 90
+	MAP_MARKER_FULL_UPDATE_FREQUENCY = 2.5
+
+	# Cap per-frame dynamic terrain & revolution map-object CPU work to prevent micro-stutters.
+	DYNAMIC_TERRAIN_LAZY_UPDATE_PROVINCES_PER_FRAME = 4
+	DYNAMIC_TERRAIN_LAZY_UPDATE_MAX_TIME_PER_FRAME = 0.0005
+	REVOLUTION_MAP_OBJECT_UPDATE_PROVINCES_PER_FRAME = 4
+	REVOLUTION_MAP_OBJECT_UPDATE_MAX_TIME_PER_FRAME = 0.0005
+}
+
+NRoutes = {
+	# Update 3D train/cart/ship positions 4x less frequently on CPU while keeping all vehicles on the map.
+	LAND_ENTITIES_UPDATE_DISTANCE_RATIO = 0.002
+	NAVAL_ENTITIES_UPDATE_DISTANCE_RATIO = 0.001
+}
+
+NGUI = {
+	# Avoid scanning the entire game database on a single typed character & minimize hidden message feed work.
+	MIN_SEARCH_RESULT_QUERY_LENGTH = 2
+	MIN_SEARCH_QUERY_LENGTH_FUZZY = 5
+	MESSAGE_FEED_MAX_SHOWN = 1
+}
+
+NCountry = {
+	# Check active JEs weekly (was 4d) and inactive JEs monthly (was 14d) across all ~250 countries.
+	JOURNAL_ENTRY_UPDATE_ACTIVE = 7
+	JOURNAL_ENTRY_UPDATE_INACTIVE = 28
+}
+
+NPops = {
+	# Prevent tiny fragmented micro-pops from bucket & intra-market migration.
+	BUCKET_MIGRATION_THRESHOLD = 8000
+	BUCKET_MIGRATION_MIN_LEFTOVER_THRESHOLD = 4000
+	MARKET_MIGRATION_MIN_POP_FRACTION_TO_MOVE = 0.15
+	MARKET_MIGRATION_MIN_DIFFERENCE_IN_MIGRATION_ATTRACTION_TO_MOVE = 10
+
+	# Native C++ micro-pop dissolution preserves exact culture & religion demographics in every state.
+	POP_DISSOLVE_MAX_TOTAL_SIZE = 350
+
+	# Scale C++ pop consolidation earlier in late game (note: "No Consolidation" game rule still disables merging).
+	POP_MERGE_START_POPS = 25000
+	POP_MERGE_MAX_TARGET_POPS = 60000
+	POP_MERGE_MAX_WORKFORCE_MODERATE_CONSOLIDATION = 75
+	POP_MERGE_MAX_WORKFORCE_AGGRESSIVE_CONSOLIDATION = 200
+	POP_MERGE_MAX_WORKFORCE_MAX_CONSOLIDATION = 500
+}
+
+NEconomy = {
+	# Reduce weekly wage & hiring churn across tens of thousands of late-game buildings (monthly pay cycle).
+	BUILDING_WEEKS_BETWEEN_PAY_CHANGES = 4
+	BUILDING_WEEKS_BETWEEN_PAY_CHANGES_WHEN_UNPROFITABLE = 3
+	BUILDING_FAILED_HIRE_COOLDOWN_WEEKS_WITHOUT_WAGE_RAISE = 8
+
+	# Reduce state trade potential scanning and naval trade pathfinding overhead.
+	NON_TRADE_CENTER_STATE_TRADE_POTENTIAL_UPDATE_FREQUENCY = 60
+	MAX_TRADE_ROUTE_ALTERNATIVES = 1
+
+	# Tighten per-building pop splitting ceiling to prevent late-game pop bloat.
+	MIN_POPS_PER_PROFESSION = 1
+}
+
+NPolitics = {
+	# Reduce combinatorial government reform evaluation overhead (AI & player UI preview).
+	MAX_GOVERNMENT_ALTERNATIVES_TO_CONSIDER_AI = 32
+	MAX_GOVERNMENT_ALTERNATIVES_TO_CONSIDER_PLAYER = 64
+}
+
+NAI = {
+	# Cut exponential 2^N AI government combination search by 4x (2^8 -> 2^6).
+	MAX_CANDIDATES_TO_COMBINE_FOR_GOVERNMENT_ALTERNATIVES = 6
+
+	# Spread out heavy AI budget, building-spending, strategy, and daily diplomatic-goal recalculations.
+	TICKS_FOR_FULL_SPENDING_VARIABLES_UPDATE = 224
+	MIN_TICKS_TO_UPDATE_BUILDING_SPENDING_STATE = 200
+	MAX_TICKS_TO_UPDATE_BUILDING_SPENDING_STATE = 400
+	COUNTRY_GOAL_STRATEGIC_UPDATE_COUNT = 2
+	COUNTRY_GOAL_ADJUSTMENT_UPDATE_COUNT = 25
+	CHANGE_STRATEGY_INCREASE_WEEKLY_CHANCE = 10
+
+	# Dev-recommended late-game CPU optimizations for huge investment pools & Trade Centers.
+	AUTONOMOUS_INVESTMENT_UPDATE_COUNT_DIVISOR = 1500000
+	AUTONOMOUS_TRADE_WEEKLY_TRADES_FRACTION_USED_FOR_FAILED_TRADE = 0.5
+	TRADE_CENTER_MINIMUM_GDP_MARKET_CAPITAL = 300000
+	TRADE_CENTER_MINIMUM_GDP_NON_MARKET_CAPITAL = 1500000
+}
+
+NCharacters = {
+	# Reduce late-game high-literacy agitator spawn spam across ~200 countries (was 2 years).
+	AGITATOR_EXPECTED_SPAWN_INTERVAL_100_LITERACY = 6
+}
+
+NHarvestConditions = {
+	# Check states for harvest conditions over 6 months instead of 3 (halves monthly weather-roll CPU).
+	HARVEST_CONDITION_PERIOD = 6
+}
+
+NBattle = {
+	# Reduce UI highlight log scanning frequency during naval battles.
+	HIGHLIGHTED_EVENT_INTERVAL_TURNS = 16
+	HIGHLIGHTED_EVENT_LOOKBACK_COUNT = 5
+}
+
+NDebug = {
+	# Expire display-only casualty logs sooner.
+	CASUALTY_LOG_EXPIRE_TIME_DAYS = 14
+}

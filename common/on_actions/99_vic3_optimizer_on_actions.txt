@@ -1,0 +1,50 @@
+﻿# Victoria 3 Ultimate Optimizer v4.1 — Game Rule On-Actions (Game Rules only, no decisions)
+# Short-circuits in O(1) when Vanilla Balance (Off) is selected.
+
+vic3_opt_yearly_pop_consolidation = {
+	trigger = {
+		OR = {
+			has_game_rule = vic3_opt_pop_merger_1pct
+			has_game_rule = vic3_opt_pop_merger_light
+			has_game_rule = vic3_opt_pop_merger_turbo
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_game_rule = vic3_opt_pop_merger_1pct }
+			vic3_opt_consolidate_country_pops_1pct = yes
+		}
+		else_if = {
+			limit = { has_game_rule = vic3_opt_pop_merger_turbo }
+			vic3_opt_consolidate_country_pops_turbo = yes
+		}
+		else_if = {
+			limit = {
+				has_game_rule = vic3_opt_pop_merger_light
+				NOT = { is_country_type = decentralized }
+			}
+			vic3_opt_consolidate_country_pops_light = yes
+		}
+	}
+}
+
+vic3_opt_half_yearly_pop_consolidation = {
+	trigger = {
+		has_game_rule = vic3_opt_pop_merger_extreme
+	}
+	effect = {
+		vic3_opt_consolidate_country_pops_extreme = yes
+	}
+}
+
+vic3_opt_yearly_exile_cleanup = {
+	trigger = {
+		has_game_rule = vic3_opt_exile_cleanup_on
+		any_character_in_exile_pool = {
+			count > 12
+		}
+	}
+	effect = {
+		vic3_opt_retire_idle_exiles_now = yes
+	}
+}

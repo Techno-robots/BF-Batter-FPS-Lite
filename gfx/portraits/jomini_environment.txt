@@ -1,0 +1,67 @@
+﻿
+#Default Values
+saturation_scale = 1.05
+value_scale = 1.05		# Light multiplier
+colorbalance = { 0.950000 1.000000 1.000000 }
+levels_min = hsv{ 0.000000 0.000000 0.0000 }
+levels_max = hsv{ 0.000000 0.000000 1.000 }
+shadowmap_kernelscale = 4
+shadowmap_fadefactor = 0.85
+
+# tonemap_curve={
+# 	shoulder_strength=0.6
+# 	linear_strength=0.2
+# 	linear_angle=0.1
+# 	toe_strength=0.1
+# 	toe_numerator=0.01
+# 	toe_denominator=0.3
+# 	linear_white=11.2
+# }
+
+# tonemap_curve={
+# 	shoulder_strength=0.12
+# 	linear_strength=0.9
+# 	linear_angle=0.1
+# 	toe_strength=0.2
+# 	toe_numerator=0.01
+# 	toe_denominator=0.3
+# 	linear_white=11.2
+# }
+
+tonemap_curve={
+	shoulder_strength=0.1
+	linear_strength=0.5
+	linear_angle=0.5
+	toe_strength=1
+	toe_numerator=1
+	toe_denominator=0.4
+	linear_white=2
+}
+
+# tonemap_curve = {
+# 	shoulder_strength=0.220000
+# 	linear_strength=0.300000
+# 	linear_angle=0.100000
+# 	toe_strength=0.200000
+# 	toe_numerator=0.010000
+# 	toe_denominator=0.300000
+# 	linear_white=11.200000
+# }
+
+ssao = {
+	enabled = no						# Victoria 3 Ultimate Optimizer v3.2: disable 16-sample portrait SSAO
+	samples = 16							#8
+	radius = 4.0						#0.8
+	max_radius = 10.0					#0.07
+	depth_distance = 1.0				#1.0
+	max_depth = 10.0					#7.0
+	apply_scale = 1.0					#1.0
+	apply_bias = 0.5					#0.51
+	apply_power = 5.0					#3.0
+	blend_factor = 0.9					#1.0
+	blur_enabled = no					#
+	blur_width = 2.0					#10.0
+	blur_scale = 1.0					#1.0
+	blur_depth_power = 5.0				#1.5
+	blur_weights = 4					#4
+}
